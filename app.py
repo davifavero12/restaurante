@@ -7,7 +7,7 @@ app.secret_key = "restaurante_sabor_brasa_key"
 @app.route("/")
 def index():
     categoria = request.args.get("categoria", "").strip()
-    termo = request.args.get("q" "").strip()
+    termo = request.args.get("q", "").strip()
 
     pratos = db.listar_cardapio(categoria=categoria or None, termo=termo or None) 
     return render_template("index.html", pratos=pratos, categoria_ativa=categoria, termo=termo)
